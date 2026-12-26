@@ -1,0 +1,15 @@
+algovoi-jwks-accept-example
+Copyright 2026 Christopher Hopley / AlgoVoi (chopmob-cloud)
+
+This repository is an illustrative implementation of Accept-based JWKS
+transition negotiation and resilient per-key JWK Set processing. It is
+released under the Apache License, Version 2.0. See LICENSE.
+
+This is not an IETF standard or an IETF-endorsed implementation. The
+IETF Internet-Draft draft-campbell-accept-jwks-00 is the work of its
+listed authors. The optional media type parameter shown here is an
+illustrative candidate, not a registered parameter or a standards-track
+proposal.
+
+When redistributing this work or derivative works, retain this NOTICE per
+Apache License, Version 2.0, Section 4(d).

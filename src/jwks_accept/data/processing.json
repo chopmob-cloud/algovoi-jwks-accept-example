@@ -1,0 +1,240 @@
+{
+  "cases": [
+    {
+      "id": "full-skips-akp",
+      "keys": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ],
+      "expect_usable": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ],
+      "expect_skipped": [
+        {
+          "index": 2,
+          "kid": "pqc-mldsa65-1",
+          "reason": "unsupported_kty"
+        }
+      ],
+      "select": {
+        "kid": "classic-ed25519-1",
+        "alg": "EdDSA"
+      }
+    },
+    {
+      "id": "legacy-set",
+      "keys": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ],
+      "expect_usable": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ],
+      "expect_skipped": [],
+      "select": {
+        "kid": "classic-p256-1",
+        "alg": "ES256"
+      }
+    },
+    {
+      "id": "malformed-isolated",
+      "keys": [
+        "okp-missing-x",
+        "okp-bad-b64",
+        "okp-short-x",
+        "ec-all-zero",
+        "classic-ed25519-1"
+      ],
+      "expect_usable": [
+        "classic-ed25519-1"
+      ],
+      "expect_skipped": [
+        {
+          "index": 0,
+          "kid": "okp-missing-x",
+          "reason": "missing_member"
+        },
+        {
+          "index": 1,
+          "kid": "okp-bad-b64",
+          "reason": "invalid_base64url"
+        },
+        {
+          "index": 2,
+          "kid": "okp-short-x",
+          "reason": "invalid_key_length"
+        },
+        {
+          "index": 3,
+          "kid": "ec-all-zero",
+          "reason": "invalid_key_value"
+        }
+      ],
+      "select": {
+        "kid": "classic-ed25519-1",
+        "alg": "EdDSA"
+      }
+    },
+    {
+      "id": "unrecognized-and-unsupported",
+      "keys": [
+        "future-kty-1",
+        "okp-x25519-1",
+        "ec-p256-es512-1",
+        "classic-p256-1"
+      ],
+      "expect_usable": [
+        "classic-p256-1"
+      ],
+      "expect_skipped": [
+        {
+          "index": 0,
+          "kid": "future-kty-1",
+          "reason": "unsupported_kty"
+        },
+        {
+          "index": 1,
+          "kid": "okp-x25519-1",
+          "reason": "unsupported_crv"
+        },
+        {
+          "index": 2,
+          "kid": "ec-p256-es512-1",
+          "reason": "unsupported_alg"
+        }
+      ],
+      "select": {
+        "kid": "classic-p256-1",
+        "alg": "ES256"
+      }
+    },
+    {
+      "id": "use-enc-not-signing",
+      "keys": [
+        "okp-use-enc",
+        "classic-ed25519-1"
+      ],
+      "expect_usable": [
+        "classic-ed25519-1"
+      ],
+      "expect_skipped": [
+        {
+          "index": 0,
+          "kid": "okp-use-enc",
+          "reason": "unsupported_use"
+        }
+      ],
+      "select": {
+        "kid": "classic-ed25519-1",
+        "alg": "EdDSA"
+      }
+    },
+    {
+      "id": "duplicate-kid",
+      "keys": [
+        "duplicate-kid",
+        "duplicate-kid-2"
+      ],
+      "expect_usable": [
+        "duplicate-kid",
+        "duplicate-kid"
+      ],
+      "expect_skipped": [],
+      "select": {
+        "kid": "duplicate-kid",
+        "error": "ambiguous_kid"
+      }
+    },
+    {
+      "id": "no-eligible",
+      "keys": [
+        "pqc-mldsa65-1",
+        "okp-missing-x"
+      ],
+      "expect_usable": [],
+      "expect_skipped": [
+        {
+          "index": 0,
+          "kid": "pqc-mldsa65-1",
+          "reason": "unsupported_kty"
+        },
+        {
+          "index": 1,
+          "kid": "okp-missing-x",
+          "reason": "missing_member"
+        }
+      ],
+      "select": {
+        "kid": "classic-ed25519-1",
+        "error": "no_eligible_key"
+      }
+    },
+    {
+      "id": "not-object",
+      "keys": [
+        "not-object",
+        "classic-ed25519-1"
+      ],
+      "expect_usable": [
+        "classic-ed25519-1"
+      ],
+      "expect_skipped": [
+        {
+          "index": 0,
+          "kid": null,
+          "reason": "not_object"
+        }
+      ],
+      "select": {
+        "kid": "classic-ed25519-1",
+        "alg": "EdDSA"
+      }
+    },
+    {
+      "id": "missing-kid",
+      "keys": [
+        "missing-kid",
+        "classic-ed25519-1"
+      ],
+      "expect_usable": [
+        "classic-ed25519-1"
+      ],
+      "expect_skipped": [
+        {
+          "index": 0,
+          "kid": null,
+          "reason": "missing_kid"
+        }
+      ],
+      "select": {
+        "kid": "classic-ed25519-1",
+        "alg": "EdDSA"
+      }
+    }
+  ],
+  "set_error_cases": [
+    {
+      "id": "invalid-json",
+      "payload": "{",
+      "code": "invalid_json"
+    },
+    {
+      "id": "root-array",
+      "payload": "[]",
+      "code": "invalid_root"
+    },
+    {
+      "id": "missing-keys",
+      "payload": "{\"nope\":[]}",
+      "code": "missing_keys"
+    },
+    {
+      "id": "keys-not-array",
+      "payload": "{\"keys\":{}}",
+      "code": "invalid_keys"
+    }
+  ]
+}

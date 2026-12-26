@@ -1,0 +1,193 @@
+{
+  "cases": [
+    {
+      "id": "no-accept",
+      "accept": null,
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "wildcard",
+      "accept": "*/*",
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "application-wildcard",
+      "accept": "application/*",
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "json",
+      "accept": "application/json",
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "legacy-media",
+      "accept": "application/jwk-set+json",
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "draft",
+      "accept": "application/jwks+json, application/jwk-set+json;q=0.9, application/json;q=0.8",
+      "profile": "draft",
+      "content_type": "application/jwks+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    },
+    {
+      "id": "draft-q0",
+      "accept": "application/jwks+json;q=0, application/json",
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "parameter",
+      "accept": "application/jwk-set+json; processing=per-key, application/json;q=0.8",
+      "profile": "parameter",
+      "content_type": "application/jwk-set+json; processing=per-key",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    },
+    {
+      "id": "parameter-q0",
+      "accept": "application/jwk-set+json; processing=per-key; q=0",
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "parameter-other",
+      "accept": "application/jwk-set+json; processing=raw",
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "uppercase-draft",
+      "accept": "Application/JWKS+JSON",
+      "profile": "draft",
+      "content_type": "application/jwks+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    },
+    {
+      "id": "quoted-param",
+      "accept": "application/jwk-set+json; processing=\"per-key\"",
+      "profile": "parameter",
+      "content_type": "application/jwk-set+json; processing=per-key",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    },
+    {
+      "id": "draft-wins-higher-q",
+      "accept": "application/jwks+json;q=0.9, application/jwk-set+json; processing=per-key;q=0.5",
+      "profile": "draft",
+      "content_type": "application/jwks+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    },
+    {
+      "id": "parameter-wins-higher-q",
+      "accept": "application/jwks+json;q=0.2, application/jwk-set+json; processing=per-key;q=0.8",
+      "profile": "parameter",
+      "content_type": "application/jwk-set+json; processing=per-key",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    },
+    {
+      "id": "tie-prefers-draft",
+      "accept": "application/jwks+json;q=0.5, application/jwk-set+json; processing=per-key;q=0.5",
+      "profile": "draft",
+      "content_type": "application/jwks+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    },
+    {
+      "id": "invalid-q",
+      "accept": "application/jwks+json;q=bogus",
+      "profile": null,
+      "content_type": "application/jwk-set+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1"
+      ]
+    },
+    {
+      "id": "spaces",
+      "accept": " application/jwks+json ; q=0.5 ",
+      "profile": "draft",
+      "content_type": "application/jwks+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    },
+    {
+      "id": "draft-with-charset",
+      "accept": "application/jwks+json; charset=utf-8",
+      "profile": "draft",
+      "content_type": "application/jwks+json",
+      "kids": [
+        "classic-ed25519-1",
+        "classic-p256-1",
+        "pqc-mldsa65-1"
+      ]
+    }
+  ]
+}
