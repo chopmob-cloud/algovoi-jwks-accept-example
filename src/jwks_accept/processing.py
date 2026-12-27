@@ -1,8 +1,9 @@
 """Resilient per-key JWK Set processing and the processing/verification boundary.
 
-This example performs structural public-key checks only. Cryptographic signature
-verification is supplied by the caller as a verifier callback so that the example
-keeps its focus on the per-key processing semantics.
+This example performs structural public-key checks only and does not assert or
+enforce an algorithm policy. Cryptographic signature verification and algorithm,
+key-use and assurance policy enforcement remain the caller's responsibility,
+including when the optional ``alg`` restriction is not supplied.
 """
 from __future__ import annotations
 
@@ -227,7 +228,12 @@ def select_key(
     *,
     alg: Optional[str] = None,
 ) -> dict:
-    """Select exactly one usable key; zero or multiple matches are failures."""
+    """Select exactly one usable key; zero or multiple matches are failures.
+
+    ``alg`` is an optional exact filter on a usable key's ``alg`` member. It is
+    not a substitute for the caller's algorithm policy; when omitted, no
+    algorithm filter is applied.
+    """
     candidates = []
     for key in processed.keys:
         if key.get("kid") != kid:
@@ -254,8 +260,14 @@ def verify_with_jwks(
     """Process the set, select a key, then call the supplied verifier.
 
     A successfully processed set with no eligible key raises NoEligibleKey and
-    never reports successful verification. The optional ``alg`` argument lets
-    the caller enforce its local algorithm policy before the verifier runs.
+    never reports successful verification. The optional ``alg`` argument filters
+    keys by their advertised ``alg`` member before the verifier runs.
+
+    The caller remains responsible for enforcing its algorithm, key-use and
+    assurance policy. When ``alg`` is omitted, or the selected key does not
+    carry an ``alg`` member, the verifier must enforce the permitted algorithm
+    itself; successful JWKS processing does not establish that an algorithm is
+    acceptable. The Accept signal never selects or overrides that policy.
     """
     processed = process_jwks(jwks_payload)
     key = select_key(processed, kid, alg=alg)

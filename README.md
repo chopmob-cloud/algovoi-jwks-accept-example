@@ -76,7 +76,9 @@ curl -s -H 'Accept: application/json' http://127.0.0.1:8080/jwks.json
 - `processing.py`: set-level validation, independent per-key evaluation, skip
   reasons, key selection by `kid`, duplicate-`kid` ambiguity, and a `verify`
   boundary that requires an eligible selected key before calling a caller-supplied
-  verifier.
+  verifier. The optional `alg` argument is an exact filter on a key's `alg`
+  member, not an algorithm policy; when it is omitted, the caller's verifier
+  remains responsible for enforcing algorithm policy.
 - `server.py`: a stdlib HTTP server at `/jwks.json`, with `Vary: Accept`, plus
   `/healthz`.
 - `data/`: fixture keys and vector definitions. The AKP public value is a
@@ -120,9 +122,12 @@ hidden assumptions:
   list of strings containing `verify`.
 - Key identifiers containing Unicode control or format characters, unpaired
   surrogates, or exceeding 256 characters are skipped as `invalid_kid`.
-- `verify_with_jwks(..., alg=...)` applies the caller's algorithm policy before
-  invoking the callback. The Accept signal never selects or overrides that
-  policy.
+- `verify_with_jwks(..., alg=...)` filters candidate keys by their advertised
+  `alg` member before invoking the callback. The `alg` argument is optional:
+  when it is omitted, or when the selected key has no `alg` member, the caller
+  remains responsible for enforcing its algorithm, key-use and assurance policy
+  in the verifier. The Accept signal never selects or overrides that policy, and
+  successful JWKS processing does not establish that an algorithm is acceptable.
 - The structural checks do not prove that an EC point is on its curve. That is a
   disclosed limit; a production JOSE stack must perform full public-key
   validation and signature verification.
